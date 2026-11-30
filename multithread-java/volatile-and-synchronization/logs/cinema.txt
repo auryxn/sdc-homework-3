@@ -1,0 +1,281 @@
+=== Cinema booking simulation ===
+Seats: 50, Customers: 100, Attempts per customer: 10, Runs: 10
+
+=== Version A: unsafe ===
+[Customer-24] booked seat 20
+[Customer-62] booked seat 29
+[Customer-29] booked seat 3
+[Customer-22] booked seat 1
+[Customer-89] booked seat 48
+[Customer-15] booked seat 11
+[Customer-47] booked seat 13
+[Customer-26] booked seat 9
+[Customer-12] booked seat 22
+[Customer-23] booked seat 33
+[Customer-59] booked seat 34
+[Customer-60] booked seat 18
+[Customer-34] booked seat 37
+[Customer-27] booked seat 15
+[Customer-50] booked seat 9
+[Customer-77] booked seat 7
+[Customer-79] booked seat 9
+[Customer-85] booked seat 4
+[Customer-64] booked seat 32
+[Customer-02] booked seat 49
+[Customer-36] booked seat 31
+[Customer-37] booked seat 48
+[Customer-66] booked seat 2
+[Customer-21] booked seat 10
+[Customer-72] booked seat 40
+[Customer-10] booked seat 15
+[Customer-99] booked seat 47
+[Customer-73] booked seat 7
+[Customer-69] booked seat 3
+[Customer-52] booked seat 43
+[Customer-76] booked seat 28
+[Customer-05] booked seat 27
+[Customer-51] booked seat 23
+[Customer-25] booked seat 26
+[Customer-53] booked seat 17
+[Customer-56] booked seat 41
+[Customer-78] booked seat 17
+[Customer-71] booked seat 32
+[Customer-83] booked seat 38
+[Customer-81] booked seat 21
+[Customer-87] booked seat 32
+[Customer-91] booked seat 31
+[Customer-93] booked seat 40
+[Customer-95] booked seat 2
+[Customer-97] booked seat 27
+[Customer-11] booked seat 16
+[Customer-01] booked seat 9
+[Customer-35] booked seat 11
+[Customer-65] booked seat 35
+[Customer-61] booked seat 12
+[Customer-28] booked seat 44
+[Customer-19] booked seat 42
+[Customer-07] booked seat 16
+[Customer-16] booked seat 42
+[Customer-55] booked seat 6
+[Customer-58] booked seat 28
+[Customer-42] booked seat 11
+[Customer-74] booked seat 46
+[Customer-13] booked seat 48
+[Customer-14] booked seat 48
+[Customer-92] booked seat 11
+[Customer-90] booked seat 36
+[Customer-96] booked seat 38
+[Customer-09] booked seat 27
+[Customer-04] booked seat 0
+[Customer-08] booked seat 8
+[Customer-82] booked seat 12
+[Customer-40] booked seat 15
+[Customer-33] booked seat 41
+[Customer-38] booked seat 15
+[Customer-48] booked seat 40
+[Customer-20] booked seat 36
+[Customer-45] booked seat 34
+[Customer-17] booked seat 14
+[Customer-32] booked seat 24
+[Customer-43] booked seat 33
+[Customer-39] booked seat 16
+[Customer-06] booked seat 7
+[Customer-63] booked seat 34
+[Customer-46] booked seat 46
+[Customer-18] booked seat 36
+[Customer-41] booked seat 25
+[Customer-68] booked seat 46
+[Customer-03] booked seat 17
+[Customer-67] booked seat 13
+[Customer-44] booked seat 33
+[Customer-75] booked seat 34
+[Customer-70] booked seat 12
+[Customer-31] booked seat 20
+[Customer-49] booked seat 8
+[Customer-62] booked seat 16
+[Customer-30] booked seat 16
+[Customer-86] booked seat 27
+[Customer-57] booked seat 15
+[Customer-54] booked seat 2
+[Customer-88] booked seat 43
+[Customer-80] booked seat 14
+[Customer-84] booked seat 21
+[Customer-100] booked seat 15
+[Customer-94] booked seat 12
+[Customer-98] booked seat 43
+[Customer-29] booked seat 4
+[Customer-24] booked seat 11
+[Customer-12] booked seat 45
+[Customer-59] booked seat 5
+[Customer-77] booked seat 5
+[Customer-22] booked seat 5
+[Customer-26] booked seat 30
+[Customer-66] booked seat 19
+[Customer-53] booked seat 39
+[Customer-71] booked seat 39
+[Customer-27] booked seat 39
+[Customer-73] booked seat 5
+[Customer-35] booked seat 45
+[Customer-01] booked seat 39
+[Customer-83] booked seat 45
+[Customer-72] booked seat 30
+[Customer-96] booked seat 19
+[Customer-25] booked seat 30
+[Customer-37] booked seat 5
+[Customer-11] booked seat 19
+[Customer-60] booked seat 19
+[Customer-52] booked seat 5
+[Customer-97] booked seat 39
+[Customer-50] booked seat 39
+[Customer-41] booked seat 5
+[Customer-68] booked seat 39
+[Customer-48] booked seat 19
+[Customer-76] booked seat 30
+[Customer-81] booked seat 19
+[Customer-31] booked seat 19
+[Customer-23] booked seat 45
+[Customer-62] booked seat 19
+[Customer-10] booked seat 39
+[Customer-100] booked seat 30
+[Customer-30] booked seat 39
+[Customer-70] booked seat 39
+Run  1: sold=137 occupied=50 free= 0 double-booked=34 time=   40 ms INCORRECT  e.g. seat 2: [Customer-54, Customer-66, Customer-95]
+Run  2: sold=162 occupied=50 free= 0 double-booked=39 time=   31 ms INCORRECT  e.g. seat 0: [Customer-08, Customer-10, Customer-32, Customer-50, Customer-66, Customer-73, Customer-93]
+Run  3: sold=148 occupied=50 free= 0 double-booked=41 time=   32 ms INCORRECT  e.g. seat 0: [Customer-39, Customer-98]
+Run  4: sold=139 occupied=50 free= 0 double-booked=40 time=   31 ms INCORRECT  e.g. seat 0: [Customer-43, Customer-88]
+Run  5: sold=152 occupied=50 free= 0 double-booked=40 time=   30 ms INCORRECT  e.g. seat 0: [Customer-25, Customer-46, Customer-49, Customer-53, Customer-55, Customer-59, Customer-81, Customer-87, Customer-97]
+Run  6: sold=153 occupied=50 free= 0 double-booked=42 time=   31 ms INCORRECT  e.g. seat 0: [Customer-44, Customer-71, Customer-94]
+Run  7: sold=166 occupied=50 free= 0 double-booked=42 time=   35 ms INCORRECT  e.g. seat 0: [Customer-17, Customer-29, Customer-80]
+Run  8: sold=129 occupied=50 free= 0 double-booked=37 time=   31 ms INCORRECT  e.g. seat 1: [Customer-37, Customer-88]
+Run  9: sold=160 occupied=50 free= 0 double-booked=39 time=   31 ms INCORRECT  e.g. seat 0: [Customer-33, Customer-75, Customer-85, Customer-98]
+Run 10: sold=139 occupied=50 free= 0 double-booked=38 time=   30 ms INCORRECT  e.g. seat 0: [Customer-02, Customer-50, Customer-95]
+
+=== Version B: global lock ===
+[Customer-01] booked seat 17
+[Customer-02] booked seat 6
+[Customer-03] booked seat 24
+[Customer-04] booked seat 9
+[Customer-05] booked seat 18
+[Customer-06] booked seat 12
+[Customer-07] booked seat 41
+[Customer-08] booked seat 21
+[Customer-09] booked seat 33
+[Customer-10] booked seat 3
+[Customer-11] booked seat 48
+[Customer-12] booked seat 34
+[Customer-13] booked seat 32
+[Customer-15] booked seat 44
+[Customer-16] booked seat 16
+[Customer-17] booked seat 47
+[Customer-18] booked seat 43
+[Customer-19] booked seat 19
+[Customer-20] booked seat 13
+[Customer-21] booked seat 35
+[Customer-22] booked seat 46
+[Customer-23] booked seat 49
+[Customer-24] booked seat 4
+[Customer-25] booked seat 2
+[Customer-26] booked seat 30
+[Customer-27] booked seat 38
+[Customer-28] booked seat 22
+[Customer-29] booked seat 5
+[Customer-30] booked seat 27
+[Customer-31] booked seat 31
+[Customer-32] booked seat 37
+[Customer-33] booked seat 40
+[Customer-34] booked seat 20
+[Customer-35] booked seat 0
+[Customer-36] booked seat 14
+[Customer-37] booked seat 26
+[Customer-38] booked seat 39
+[Customer-39] booked seat 29
+[Customer-41] booked seat 11
+[Customer-42] booked seat 42
+[Customer-43] booked seat 8
+[Customer-44] booked seat 23
+[Customer-45] booked seat 25
+[Customer-46] booked seat 10
+[Customer-49] booked seat 1
+[Customer-50] booked seat 45
+[Customer-52] booked seat 36
+[Customer-54] booked seat 7
+[Customer-60] booked seat 28
+[Customer-62] booked seat 15
+Run  1: sold= 50 occupied=50 free= 0 double-booked= 0 time= 1831 ms OK
+Run  2: sold= 50 occupied=50 free= 0 double-booked= 0 time= 1926 ms OK
+Run  3: sold= 50 occupied=50 free= 0 double-booked= 0 time= 1796 ms OK
+Run  4: sold= 50 occupied=50 free= 0 double-booked= 0 time= 1814 ms OK
+Run  5: sold= 50 occupied=50 free= 0 double-booked= 0 time= 1829 ms OK
+Run  6: sold= 50 occupied=50 free= 0 double-booked= 0 time= 2841 ms OK
+Run  7: sold= 50 occupied=50 free= 0 double-booked= 0 time= 1904 ms OK
+Run  8: sold= 50 occupied=50 free= 0 double-booked= 0 time= 1877 ms OK
+Run  9: sold= 50 occupied=50 free= 0 double-booked= 0 time= 1870 ms OK
+Run 10: sold= 50 occupied=50 free= 0 double-booked= 0 time= 1875 ms OK
+
+=== Version C: per-seat lock ===
+[Customer-15] booked seat 12
+[Customer-12] booked seat 0
+[Customer-11] booked seat 40
+[Customer-40] booked seat 27
+[Customer-14] booked seat 2
+[Customer-17] booked seat 15
+[Customer-34] booked seat 11
+[Customer-20] booked seat 47
+[Customer-51] booked seat 36
+[Customer-56] booked seat 22
+[Customer-09] booked seat 23
+[Customer-73] booked seat 4
+[Customer-80] booked seat 7
+[Customer-07] booked seat 44
+[Customer-13] booked seat 46
+[Customer-18] booked seat 30
+[Customer-08] booked seat 34
+[Customer-04] booked seat 13
+[Customer-01] booked seat 20
+[Customer-21] booked seat 8
+[Customer-67] booked seat 43
+[Customer-38] booked seat 3
+[Customer-64] booked seat 35
+[Customer-49] booked seat 24
+[Customer-82] booked seat 28
+[Customer-77] booked seat 29
+[Customer-71] booked seat 39
+[Customer-87] booked seat 17
+[Customer-19] booked seat 33
+[Customer-03] booked seat 48
+[Customer-22] booked seat 41
+[Customer-25] booked seat 5
+[Customer-31] booked seat 6
+[Customer-41] booked seat 49
+[Customer-45] booked seat 18
+[Customer-16] booked seat 21
+[Customer-26] booked seat 1
+[Customer-06] booked seat 19
+[Customer-37] booked seat 26
+[Customer-10] booked seat 14
+[Customer-29] booked seat 9
+[Customer-50] booked seat 32
+[Customer-90] booked seat 38
+[Customer-96] booked seat 16
+[Customer-03] booked seat 31
+[Customer-77] booked seat 10
+[Customer-60] booked seat 45
+[Customer-53] booked seat 37
+[Customer-24] booked seat 25
+[Customer-07] booked seat 42
+Run  1: sold= 50 occupied=50 free= 0 double-booked= 0 time=   59 ms OK
+Run  2: sold= 50 occupied=50 free= 0 double-booked= 0 time=   54 ms OK
+Run  3: sold= 50 occupied=50 free= 0 double-booked= 0 time=   66 ms OK
+Run  4: sold= 50 occupied=50 free= 0 double-booked= 0 time=   59 ms OK
+Run  5: sold= 50 occupied=50 free= 0 double-booked= 0 time=   59 ms OK
+Run  6: sold= 50 occupied=50 free= 0 double-booked= 0 time=   53 ms OK
+Run  7: sold= 50 occupied=50 free= 0 double-booked= 0 time=   55 ms OK
+Run  8: sold= 50 occupied=50 free= 0 double-booked= 0 time=   55 ms OK
+Run  9: sold= 50 occupied=50 free= 0 double-booked= 0 time=   59 ms OK
+Run 10: sold= 50 occupied=50 free= 0 double-booked= 0 time=   58 ms OK
+
+=== Comparison (average over 10 runs) ===
+Version            | Double-booked seats    | Avg. time, ms
+A: unsafe          | 39.2                   | 32
+B: global lock     | 0.0                    | 1956
+C: per-seat lock   | 0.0                    | 58

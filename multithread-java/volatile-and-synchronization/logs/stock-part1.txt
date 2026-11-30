@@ -1,0 +1,52 @@
+Processors: 8
+
+=== Part 1, version B: your fixed flag ===Market closed
+[Trader-2] market closed after 945429853 ticks
+[Trader-4] market closed after 948125231 ticks
+[Trader-3] market closed after 953270146 ticks
+[Trader-1] market closed after 959837752 ticks
+Repetition  1: stuck traders = 0
+Repetition  2: stuck traders = 0
+Repetition  3: stuck traders = 0
+Repetition  4: stuck traders = 0
+Repetition  5: stuck traders = 0
+Repetition  6: stuck traders = 0
+Repetition  7: stuck traders = 0
+Repetition  8: stuck traders = 0
+Repetition  9: stuck traders = 0
+Repetition 10: stuck traders = 0
+Total stuck traders: 0 of 40
+
+=== Part 1, experiment: version A with a 1 ms wait in the loop ===Market closed
+[Trader-4] market closed after 394 ticks
+[Trader-3] market closed after 395 ticks
+[Trader-2] market closed after 393 ticks
+[Trader-1] market closed after 395 ticks
+Repetition  1: stuck traders = 0
+Repetition  2: stuck traders = 0
+Repetition  3: stuck traders = 0
+Repetition  4: stuck traders = 0
+Repetition  5: stuck traders = 0
+Repetition  6: stuck traders = 0
+Repetition  7: stuck traders = 0
+Repetition  8: stuck traders = 0
+Repetition  9: stuck traders = 0
+Repetition 10: stuck traders = 0
+Total stuck traders: 0 of 40
+
+=== Part 1, version A: plain flag ===Market closed
+Trader-1 did NOT notice the closing
+Trader-2 did NOT notice the closing
+Trader-3 did NOT notice the closing
+Trader-4 did NOT notice the closing
+Repetition  1: stuck traders = 4
+Repetition  2: stuck traders = 4
+Repetition  3: stuck traders = 4
+Repetition  4: stuck traders = 4
+Repetition  5: stuck traders = 4
+Repetition  6: stuck traders = 4
+Repetition  7: stuck traders = 4
+Repetition  8: stuck traders = 4
+Repetition  9: stuck traders = 4
+Repetition 10: stuck traders = 4
+Total stuck traders: 40 of 40

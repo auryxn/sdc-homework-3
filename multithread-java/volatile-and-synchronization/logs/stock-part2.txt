@@ -1,0 +1,28 @@
+Processors: 8
+
+=== Part 2: price updates  ===
+Version A: protected as in Part 1Run  1: expected=4000000 actual=1131030 lost=2868970 time=118 ms INCORRECT
+Run  2: expected=4000000 actual=1062666 lost=2937334 time=109 ms INCORRECT
+Run  3: expected=4000000 actual=1541950 lost=2458050 time=98 ms INCORRECT
+Run  4: expected=4000000 actual=1684246 lost=2315754 time=87 ms INCORRECT
+Run  5: expected=4000000 actual=1189882 lost=2810118 time=120 ms INCORRECT
+Run  6: expected=4000000 actual=1597350 lost=2402650 time=68 ms INCORRECT
+Run  7: expected=4000000 actual=1359351 lost=2640649 time=103 ms INCORRECT
+Run  8: expected=4000000 actual=1027883 lost=2972117 time=107 ms INCORRECT
+Run  9: expected=4000000 actual=1072757 lost=2927243 time=104 ms INCORRECT
+Run 10: expected=4000000 actual=1264563 lost=2735437 time=100 ms INCORRECT
+
+Version B: correct updateRun  1: expected=4000000 actual=4000000 lost=0 time=80 ms OK
+Run  2: expected=4000000 actual=4000000 lost=0 time=98 ms OK
+Run  3: expected=4000000 actual=4000000 lost=0 time=88 ms OK
+Run  4: expected=4000000 actual=4000000 lost=0 time=79 ms OK
+Run  5: expected=4000000 actual=4000000 lost=0 time=94 ms OK
+Run  6: expected=4000000 actual=4000000 lost=0 time=84 ms OK
+Run  7: expected=4000000 actual=4000000 lost=0 time=79 ms OK
+Run  8: expected=4000000 actual=4000000 lost=0 time=90 ms OK
+Run  9: expected=4000000 actual=4000000 lost=0 time=79 ms OK
+Run 10: expected=4000000 actual=4000000 lost=0 time=80 ms OK
+
+--- Part 2 summary (average over 10 runs) ---Version    | Final price        | Lost updates | Time, ms
+A          | 1293168            | 2706832      | 101
+B          | 4000000            | 0            | 85

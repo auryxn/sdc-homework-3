@@ -1,0 +1,40 @@
+Processors: 8
+
+=== Part 3: quotes (invariant ask == bid + 2) ===
+Version ARun  1: observations=146840 broken=21867 (14.8917%) INCONSISTENT
+Run  2: observations=60801 broken=20419 (33.5833%) INCONSISTENT
+Run  3: observations=7063233 broken=2919914 (41.3396%) INCONSISTENT
+Run  4: observations=9052674 broken=4130366 (45.6259%) INCONSISTENT
+Run  5: observations=8255165 broken=3787783 (45.8838%) INCONSISTENT
+Run  6: observations=8125489 broken=3550404 (43.6947%) INCONSISTENT
+Run  7: observations=9168246 broken=4284937 (46.7367%) INCONSISTENT
+Run  8: observations=8803108 broken=4136485 (46.9889%) INCONSISTENT
+Run  9: observations=8691718 broken=3451510 (39.7103%) INCONSISTENT
+Run 10: observations=10333795 broken=4744284 (45.9104%) INCONSISTENT
+
+Version BRun  1: observations=58790796 broken=902 (0.0015%) INCONSISTENT
+Run  2: observations=53296706 broken=0 (0.0000%) OK
+Run  3: observations=58946994 broken=0 (0.0000%) OK
+Run  4: observations=59864183 broken=0 (0.0000%) OK
+Run  5: observations=197715945 broken=0 (0.0000%) OK
+Run  6: observations=66106425 broken=0 (0.0000%) OK
+Run  7: observations=210439055 broken=0 (0.0000%) OK
+Run  8: observations=52887189 broken=0 (0.0000%) OK
+Run  9: observations=176557497 broken=0 (0.0000%) OK
+Run 10: observations=53415041 broken=0 (0.0000%) OK
+
+Version CRun  1: observations=2471214 broken=0 (0.0000%) OK
+Run  2: observations=2427289 broken=0 (0.0000%) OK
+Run  3: observations=2557882 broken=0 (0.0000%) OK
+Run  4: observations=3507610 broken=0 (0.0000%) OK
+Run  5: observations=2437714 broken=0 (0.0000%) OK
+Run  6: observations=1480966 broken=0 (0.0000%) OK
+Run  7: observations=2500067 broken=0 (0.0000%) OK
+Run  8: observations=3045839 broken=0 (0.0000%) OK
+Run  9: observations=3380614 broken=0 (0.0000%) OK
+Run 10: observations=3943335 broken=0 (0.0000%) OK
+
+--- Part 3 summary (average over 10 runs) ---Version    | Observations   | Broken     | Broken, %
+A          | 6970107        | 3104796.9  | 44.5445
+B          | 98801983       | 90.2       | 0.0001
+C          | 2775253        | 0.0        | 0.0000
