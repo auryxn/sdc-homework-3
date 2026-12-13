@@ -1,0 +1,64 @@
+=== uname ===
+Linux 7.0.0-1020-azure
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+valgrind-3.26.0
+ulimit -s = 16384
+src/lab2.c: In function ‘test_stack’:
+src/lab2.c:54:6: warning: infinite recursion detected [-Winfinite-recursion]
+   54 | void test_stack(int depth)
+=== stage 1: segments ===
+--- /proc/3566/maps (filtered) ---
+6306f3a71000-6306f3a72000 r--p 00000000 103:01 8280655                   /home/runner/work/sdc-homework-3/sdc-homework-3/os-and-syst-software/lab-2/lab2
+6306f3a72000-6306f3a73000 r-xp 00001000 103:01 8280655                   /home/runner/work/sdc-homework-3/sdc-homework-3/os-and-syst-software/lab-2/lab2
+6306f3a73000-6306f3a74000 r--p 00002000 103:01 8280655                   /home/runner/work/sdc-homework-3/sdc-homework-3/os-and-syst-software/lab-2/lab2
+6306f3a74000-6306f3a75000 r--p 00002000 103:01 8280655                   /home/runner/work/sdc-homework-3/sdc-homework-3/os-and-syst-software/lab-2/lab2
+6306f3a75000-6306f3a76000 rw-p 00003000 103:01 8280655                   /home/runner/work/sdc-homework-3/sdc-homework-3/os-and-syst-software/lab-2/lab2
+630703e06000-630703e27000 rw-p 00000000 00:00 0                          [heap]
+7ffc0fbc1000-7ffc0fbe3000 rw-p 00000000 00:00 0                          [stack]
+=== stage 2: stack overflow ===
+/home/runner/work/_temp/faabec73-4065-4d5a-8709-e729866bc954.sh: line 21:  3570 Segmentation fault         (core dumped) ./lab2 2 > /tmp/s2.out 2>&1
+exit code = 139
+lines = 15638
+Начинаем рекурсию, стек: ulimit -s = 8192 КБ
+depth =     1, &buffer[0] = 0x7fff79cd9c50
+depth = 15635, &buffer[0] = 0x7fff78cde0f0
+depth = 15636, &buffer[0] = 0x7fff78cddcc0
+depth = 15637, &buffer[0] = 0x7fff78cdd890
+=== stage 3: little endian ===
+x = 0x41424344, sizeof(x) = 4
+байт 0: адрес 0x7ffc7cc05d44  hex 44  символ 'D'
+байт 1: адрес 0x7ffc7cc05d45  hex 43  символ 'C'
+байт 2: адрес 0x7ffc7cc05d46  hex 42  символ 'B'
+байт 3: адрес 0x7ffc7cc05d47  hex 41  символ 'A'
+=== stage 4a: leak (no free) ===
+==3585== 40 bytes in 1 blocks are definitely lost in loss record 1 of 1
+==3585==    at 0x484F888: malloc (vg_replace_malloc.c:447)
+==3585==    by 0x40015C1: stage4 (lab2.c:95)
+==3585==    by 0x4001718: main (lab2.c:130)
+==3585== LEAK SUMMARY:
+==3585==    definitely lost: 40 bytes in 1 blocks
+=== stage 4b: fixed ===
+==3591==     in use at exit: 0 bytes in 0 blocks
+==3591== All heap blocks were freed -- no leaks are possible
+=== stage 5: ASLR ===
+--- 3 runs, ASLR on ---
+run1  .data (global_init): 0x6528eff6b010
+stack (local):        0x7fff8a8345fc
+run2  .data (global_init): 0x649019f3a010
+stack (local):        0x7fff9e07975c
+run3  .data (global_init): 0x5ea8e51aa010
+stack (local):        0x7ffeb4cb507c
+--- setarch -R (ASLR off) ---
+noaslr1  .data (global_init): 0x555555558010
+stack (local):        0x7fffffffd5ac
+noaslr2  .data (global_init): 0x555555558010
+stack (local):        0x7fffffffd5ac
+noaslr3  .data (global_init): 0x555555558010
+stack (local):        0x7fffffffd5ac
+--- full address set with ASLR off ---
+PID:            3607
+.data (global_init): 0x555555558010
+.bss  (global_uninit): 0x55555555804c
+heap  (malloc(100)):  0x555555559010
+stack (local):        0x7fffffffd5ac
+.text (main):         0x55555555566c
