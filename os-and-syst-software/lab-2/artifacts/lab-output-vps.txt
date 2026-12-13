@@ -1,0 +1,57 @@
+# lab2 on geosyntec VPS (production host, 5.222.30.178)
+# captured 2026-12-13T22:41:40Z
+
+=== ENV ===
+Linux 7.0.0-44-generic
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+valgrind-3.26.0
+ulimit -s = 8192
+=== STAGE 1: segments + /proc/maps ===
+--- /proc/205502/maps (lab2/heap/stack) ---
+5ef1f5e8b000-5ef1f5e8c000 r--p 00000000 08:01 285764                     /root/lab2/lab2
+5ef1f5e8c000-5ef1f5e8d000 r-xp 00001000 08:01 285764                     /root/lab2/lab2
+5ef1f5e8d000-5ef1f5e8e000 r--p 00002000 08:01 285764                     /root/lab2/lab2
+5ef1f5e8e000-5ef1f5e8f000 r--p 00002000 08:01 285764                     /root/lab2/lab2
+5ef1f5e8f000-5ef1f5e90000 rw-p 00003000 08:01 285764                     /root/lab2/lab2
+5ef1fb0ad000-5ef1fb0ce000 rw-p 00000000 00:00 0                          [heap]
+7ffebacba000-7ffebacdb000 rw-p 00000000 00:00 0                          [stack]
+=== STAGE 2: stack overflow ===
+exit code = 139
+bash: line 16: 205506 Segmentation fault         (core dumped) ./lab2 2 > /tmp/s2.out 2>&1
+lines = 7818
+Начинаем рекурсию, стек: ulimit -s = 8192 КБ
+depth =     1, &buffer[0] = 0x7ffd94f493b0
+depth =  7816, &buffer[0] = 0x7ffd9474be60
+depth =  7817, &buffer[0] = 0x7ffd9474ba30
+=== STAGE 3: little endian ===
+x = 0x41424344, sizeof(x) = 4
+байт 0: адрес 0x7ffccafcb2a4  hex 44  символ 'D'
+байт 1: адрес 0x7ffccafcb2a5  hex 43  символ 'C'
+байт 2: адрес 0x7ffccafcb2a6  hex 42  символ 'B'
+байт 3: адрес 0x7ffccafcb2a7  hex 41  символ 'A'
+=== STAGE 4a: leak ===
+==205513== 40 bytes in 1 blocks are definitely lost in loss record 1 of 1
+==205513==    at 0x4850858: malloc (vg_replace_malloc.c:447)
+==205513==    by 0x40015C1: stage4 (lab2.c:95)
+==205513==    by 0x4001718: main (lab2.c:130)
+==205513== LEAK SUMMARY:
+==205513==    definitely lost: 40 bytes in 1 blocks
+=== STAGE 4b: fixed ===
+==205516==     in use at exit: 0 bytes in 0 blocks
+==205516== All heap blocks were freed -- no leaks are possible
+=== STAGE 5: ASLR ===
+--- 3 runs ASLR on ---
+.data (global_init): 0x5ad3f3312010 stack (local):        0x7ffed8642c1c 
+.data (global_init): 0x584afb5d0010 stack (local):        0x7ffe6550759c 
+.data (global_init): 0x5fac89fb1010 stack (local):        0x7ffe9bb0040c 
+--- setarch -R (ASLR off) ---
+.data (global_init): 0x555555558010 stack (local):        0x7fffffffea6c 
+.data (global_init): 0x555555558010 stack (local):        0x7fffffffea6c 
+.data (global_init): 0x555555558010 stack (local):        0x7fffffffea6c 
+--- full set, ASLR off ---
+PID:            205537
+.data (global_init): 0x555555558010
+.bss  (global_uninit): 0x55555555804c
+heap  (malloc(100)):  0x555555559010
+stack (local):        0x7fffffffea6c
+.text (main):         0x55555555566c
